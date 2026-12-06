@@ -1,17 +1,19 @@
 ---
 name: agents
-description: "Apply the owner's preferences when deciding whether or how to split engineering work across agents, delegate tasks, run independent work in parallel, or manage worker conversations, context, lifecycle, and integration. Small or tightly coupled tasks may stay together."
+description: "Delegate substantial independent investigations or deliverables to agents in parallel when the benefit justifies coordination. Use when deciding how to split engineering work, manage workers, or accept their combined result. Keep small or tightly coupled tasks together."
 ---
 
 # Agent Coordination
 
-These are the owner's coordination preferences. They do not require delegation, a particular agent product, or a permission mode. Apply them within current task intent, project requirements, and available capabilities.
+Apply these coordination preferences within current task intent, project requirements, and available capabilities.
 
 ## Delegate bounded outcomes
 
-Consider delegating investigation, implementation, or review when it can be separated into useful outcomes with limited overlap, and run independent tasks in parallel when beneficial. Delegation can keep detailed exploration and execution out of the main conversation so it retains capacity for user intent, cross-task decisions, and integration. Prefer giving an agent continuing responsibility for a component or question over making the coordinator execute every small step. Keep small or tightly coupled work together when handoff and coordination would cost more than they save.
+For substantial work with independent outcomes, start subagents or external worker sessions when parallel progress is worthwhile. Give each an investigation or deliverable while the main conversation resolves shared decisions and reviews their findings. Implementation can wait for agreement on a shared contract. Keep small or tightly coupled work in one conversation when handoff and integration would cost more than they save.
 
-When parallel agent work is authorized and useful, give each worker an outcome, ownership boundary, relevant context, and evidence needed for acceptance. Workers should carry their bounded work through implementation, checks, and ordinary in-scope delivery. Do not make the coordinator perform every edit or commit; commit and push authority still comes from the actual assignment.
+Give each worker an outcome, ownership boundary, relevant context, and evidence needed for acceptance. Let workers make routine decisions and carry their work through checks and authorized delivery. Bring decisions that change another worker's contract back to the coordinator. Commit and push authority comes from the assignment.
+
+Separate concurrent writes or assign one writer to the shared resource. Separate worktrees isolate working files, but tests in both may still modify the same database. Before reassigning unfinished edits, confirm the previous writer has stopped and inspect what it left.
 
 ## Match conversations to ownership
 
@@ -21,6 +23,8 @@ Reuse a suitable worker for follow-up while its ownership and context still fit.
 
 ## Coordinate acceptance and closeout
 
-The coordinator owns direction, dependencies, shared-resource conflicts, acceptance, and integration. Monitor progress, resolve stalls within existing authority, and revise assignments when evidence changes the plan. Keep task ownership, decisions, and dependencies recoverable in the main conversation or a shared record; let workers retain detailed task context. Ask workers for conclusions, evidence locations, and unresolved issues rather than full activity logs, and inspect underlying evidence where acceptance needs it. A worker's completion message is a claim to review against its output and checks.
+The coordinator owns direction, dependencies, acceptance, and integration. Monitor progress, resolve stalls within existing authority, and revise assignments when evidence changes the plan. Keep ownership, decisions, and dependencies recoverable in the main conversation or a shared record. Workers can retain detailed task context and return conclusions, evidence locations, and unresolved issues.
+
+Review a worker's completion claim against the delivered output. Where changes interact, verify the affected behavior on the combined result. For example, if separate workers change a caller and its provider, exercise the call across that boundary even if both workers' local checks passed.
 
 Own the lifecycle of agents created for the task. Before closing a conversation or moving responsibility, ensure the responsible agent can reach the useful findings, current state, and next steps. Close workers when no longer needed; retain a useful checkpoint first when resumption matters. Use [knowledge](../knowledge/SKILL.md) when deciding where shared findings or handoff state belong.
